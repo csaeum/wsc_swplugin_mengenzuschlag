@@ -2,8 +2,8 @@
     "name": "wsc/wsc-swplugin-mengenzuschlag",
     "description": "Automatic surcharge calculation for Shopware 6 based on product quantity and tags",
     "type": "shopware-platform-plugin",
-    "version": "1.9.0",
-    "license": "GPL-3.0-or-later",
+    "version": "2026.12.1",
+    "license": "AGPL-3.0-or-later",
     "authors": [
         {
             "name": "Christian Säum",
@@ -22,9 +22,9 @@
     },
     "extra": {
         "description": {
-            "de-DE": "Automatische Zuschlagsberechnung basierend auf Produktmengen und Tags",
-            "en-GB": "Automatic surcharge calculation based on product quantities and tags",
-            "fr-FR": "Calcul automatique de suppléments basé sur les quantités de produits et les tags"
+            "de-DE": "Berechnet automatisch Zuschläge für Rollen- und Sperrgut anhand von Produkt-Tags und Mengen, gestaffelt nach kleinen und großen Mengen, mit Steuersatz und Kundentext je Zuschlagstyp.",
+            "en-GB": "Automatically calculates surcharges for rolls and bulky goods from product tags and quantities, tiered by small and large quantities, with tax rate and customer text per surcharge type.",
+            "fr-FR": "Calcule automatiquement des suppléments pour rouleaux et colis encombrants selon tags et quantités, par paliers de petites et grandes quantités, avec taxe et texte client par type."
         },
         "label": {
             "de-DE": "WSC | Mengen Zuschlag",

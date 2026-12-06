@@ -11,5 +11,5 @@ Dieses Plugin automatisiert den Worker-Neustart direkt aus Shopware heraus, soda
 **Name:** `WSC_SWPlugin_MengenZuschlag`  
 **Namespace:** `WSC\WSC_SWPlugin_MengenZuschlag`  
 **Vendor-Prefix:** WSC  
-**Lizenz:** GPL-3.0-or-later  
+**Lizenz:** AGPL-3.0-or-later  
 **Kompatibilität:** Shopware 6.6.x, 6.7.x
