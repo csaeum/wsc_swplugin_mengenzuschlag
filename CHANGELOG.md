@@ -7,6 +7,12 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Changed
+
+- Versionierung und Tags: ab dem nächsten Release gilt Tag = Version (`v2026-12-1` = `2026.12.1`).
+- Lizenz auf AGPL-3.0-or-later umgestellt, AGPL-Header in allen Quelldateien.
+- Code an PHPStan Level 8 und die Shopware-Store-Prüfung angepasst (Container-Zugriff typsicher, Generics, ein Repository-Zugriff statt Schleife, Admin-Snippets ohne Import, Beschreibung 150–185 Zeichen, Plugin-Icon).
+
 ## [1.9.0] - 2026-07-16
 
 ### Added

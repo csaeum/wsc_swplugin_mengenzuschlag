@@ -2,6 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_mengenzuschlag.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSC_SWPlugin_MengenZuschlag\Service;
 
 use Shopware\Core\Checkout\Cart\Cart;
@@ -10,6 +19,8 @@ use Shopware\Core\Content\Media\MediaEntity;
 use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
@@ -21,6 +32,10 @@ use WSC\WSC_SWPlugin_MengenZuschlag\Core\Content\SurchargeType\SurchargeTypeEnti
  */
 class SurchargeService
 {
+    /**
+     * @param EntityRepository<EntityCollection<Entity>> $surchargeTypeRepository
+     * @param EntityRepository<EntityCollection<Entity>> $productRepository
+     */
     public function __construct(
         private readonly EntityRepository $surchargeTypeRepository,
         private readonly EntityRepository $productRepository
@@ -220,8 +235,12 @@ class SurchargeService
 
         $result = $this->surchargeTypeRepository->search($criteria, $context->getContext());
 
-        /** @var array<SurchargeTypeEntity> $types */
-        $types = array_values($result->getElements());
+        $types = [];
+        foreach ($result as $type) {
+            if ($type instanceof SurchargeTypeEntity) {
+                $types[] = $type;
+            }
+        }
 
         return $types;
     }
@@ -285,7 +304,7 @@ class SurchargeService
         $result = $this->productRepository->search($criteria, $this->createSystemLanguageContext($context));
 
         $products = [];
-        foreach ($result->getElements() as $id => $product) {
+        foreach ($result as $id => $product) {
             if ($product instanceof ProductEntity) {
                 $products[$id] = $product;
             }

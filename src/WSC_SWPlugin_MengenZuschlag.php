@@ -2,15 +2,28 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_mengenzuschlag.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSC_SWPlugin_MengenZuschlag;
 
 use Doctrine\DBAL\Connection;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\ActivateContext;
 use Shopware\Core\Framework\Plugin\Context\DeactivateContext;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use WSC\WSC_SWPlugin_MengenZuschlag\Service\CustomFieldsInstaller;
 
 class WSC_SWPlugin_MengenZuschlag extends Plugin
@@ -58,21 +71,57 @@ class WSC_SWPlugin_MengenZuschlag extends Plugin
 
     private function getCustomFieldsInstaller(): CustomFieldsInstaller
     {
-        if ($this->container->has(CustomFieldsInstaller::class)) {
-            return $this->container->get(CustomFieldsInstaller::class);
+        $container = $this->requireContainer();
+
+        if ($container->has(CustomFieldsInstaller::class)) {
+            $installer = $container->get(CustomFieldsInstaller::class);
+            if ($installer instanceof CustomFieldsInstaller) {
+                return $installer;
+            }
         }
 
         return new CustomFieldsInstaller(
-            $this->container->get('custom_field_set.repository'),
-            $this->container->get('custom_field_set_relation.repository'),
-            $this->container->get('custom_field.repository')
+            $this->getRepository('custom_field_set.repository'),
+            $this->getRepository('custom_field_set_relation.repository'),
+            $this->getRepository('custom_field.repository')
         );
+    }
+
+    private function requireContainer(): ContainerInterface
+    {
+        if ($this->container === null) {
+            throw new \RuntimeException('The service container is not available.');
+        }
+
+        return $this->container;
+    }
+
+    private function getConnection(): Connection
+    {
+        $connection = $this->requireContainer()->get(Connection::class);
+        if (!$connection instanceof Connection) {
+            throw new \RuntimeException('The database connection is not available.');
+        }
+
+        return $connection;
+    }
+
+    /**
+     * @return EntityRepository<EntityCollection<Entity>>
+     */
+    private function getRepository(string $serviceId): EntityRepository
+    {
+        $repository = $this->requireContainer()->get($serviceId);
+        if (!$repository instanceof EntityRepository) {
+            throw new \RuntimeException(sprintf('The repository "%s" is not available.', $serviceId));
+        }
+
+        return $repository;
     }
 
     private function ensureSurchargeTypeTable(): void
     {
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         $connection->executeStatement('
             CREATE TABLE IF NOT EXISTS `wsc_surcharge_type` (
@@ -98,8 +147,7 @@ class WSC_SWPlugin_MengenZuschlag extends Plugin
 
     private function ensureSurchargeTypeTranslationTable(): void
     {
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         $connection->executeStatement('
             CREATE TABLE IF NOT EXISTS `wsc_surcharge_type_translation` (
@@ -124,8 +172,7 @@ class WSC_SWPlugin_MengenZuschlag extends Plugin
      */
     private function migrateFieldsToTranslations(): void
     {
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         $nameColumnExists = $this->columnExists($connection, 'wsc_surcharge_type', 'name');
 
@@ -177,8 +224,7 @@ class WSC_SWPlugin_MengenZuschlag extends Plugin
      */
     private function ensureTaxIdColumn(): void
     {
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         if ($this->columnExists($connection, 'wsc_surcharge_type', 'tax_id')) {
             return;
@@ -197,8 +243,7 @@ class WSC_SWPlugin_MengenZuschlag extends Plugin
      */
     private function ensureIconMediaIdColumn(): void
     {
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         if ($this->columnExists($connection, 'wsc_surcharge_type', 'icon_media_id')) {
             return;
@@ -225,8 +270,7 @@ class WSC_SWPlugin_MengenZuschlag extends Plugin
 
     private function dropPluginTables(): void
     {
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         $connection->executeStatement('DROP TABLE IF EXISTS `wsc_surcharge_type_translation`;');
         $connection->executeStatement('DROP TABLE IF EXISTS `wsc_surcharge_type`;');

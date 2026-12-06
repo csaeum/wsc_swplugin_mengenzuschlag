@@ -2,12 +2,24 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_mengenzuschlag.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSC_SWPlugin_MengenZuschlag\Service;
 
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\System\CustomField\CustomFieldTypes;
 
@@ -22,8 +34,8 @@ class CustomFieldsInstaller
             'label' => [
                 'en-GB' => 'Quantity Surcharge Settings',
                 'de-DE' => 'Mengen-Zuschlag Einstellungen',
-                Defaults::LANGUAGE_SYSTEM => 'Quantity Surcharge Settings'
-            ]
+                Defaults::LANGUAGE_SYSTEM => 'Quantity Surcharge Settings',
+            ],
         ],
         'customFields' => [
             [
@@ -33,7 +45,7 @@ class CustomFieldsInstaller
                     'label' => [
                         'en-GB' => 'Items per Small Quantity',
                         'de-DE' => 'Artikel pro kleine Menge',
-                        Defaults::LANGUAGE_SYSTEM => 'Items per Small Quantity'
+                        Defaults::LANGUAGE_SYSTEM => 'Items per Small Quantity',
                     ],
                     'customFieldPosition' => 1,
                     'componentName' => 'sw-field',
@@ -43,9 +55,9 @@ class CustomFieldsInstaller
                     'helpText' => [
                         'en-GB' => 'How many items make up one small quantity unit (0 = no small quantity surcharge)',
                         'de-DE' => 'Wie viele Artikel ergeben eine kleine Menge (0 = kein Zuschlag für kleine Menge)',
-                        Defaults::LANGUAGE_SYSTEM => 'How many items make up one small quantity unit (0 = no small quantity surcharge)'
-                    ]
-                ]
+                        Defaults::LANGUAGE_SYSTEM => 'How many items make up one small quantity unit (0 = no small quantity surcharge)',
+                    ],
+                ],
             ],
             [
                 'name' => 'wsc_items_per_large_quantity',
@@ -54,7 +66,7 @@ class CustomFieldsInstaller
                     'label' => [
                         'en-GB' => 'Items per Large Quantity',
                         'de-DE' => 'Artikel pro große Menge',
-                        Defaults::LANGUAGE_SYSTEM => 'Items per Large Quantity'
+                        Defaults::LANGUAGE_SYSTEM => 'Items per Large Quantity',
                     ],
                     'customFieldPosition' => 2,
                     'componentName' => 'sw-field',
@@ -64,13 +76,18 @@ class CustomFieldsInstaller
                     'helpText' => [
                         'en-GB' => 'How many items make up one large quantity unit (0 = no large quantity surcharge)',
                         'de-DE' => 'Wie viele Artikel ergeben eine große Menge (0 = kein Zuschlag für große Menge)',
-                        Defaults::LANGUAGE_SYSTEM => 'How many items make up one large quantity unit (0 = no large quantity surcharge)'
-                    ]
-                ]
+                        Defaults::LANGUAGE_SYSTEM => 'How many items make up one large quantity unit (0 = no large quantity surcharge)',
+                    ],
+                ],
             ],
-        ]
+        ],
     ];
 
+    /**
+     * @param EntityRepository<EntityCollection<Entity>> $customFieldSetRepository
+     * @param EntityRepository<EntityCollection<Entity>> $customFieldSetRelationRepository
+     * @param EntityRepository<EntityCollection<Entity>> $customFieldRepository
+     */
     public function __construct(
         private readonly EntityRepository $customFieldSetRepository,
         private readonly EntityRepository $customFieldSetRelationRepository,
@@ -142,7 +159,7 @@ class CustomFieldsInstaller
         $result = $this->customFieldSetRepository->searchIds($criteria, $context);
         $ids = $result->getIds();
 
-        return !empty($ids) ? array_values($ids)[0] : null;
+        return $ids[0] ?? null;
     }
 
     /**
@@ -156,7 +173,7 @@ class CustomFieldsInstaller
         $result = $this->customFieldRepository->searchIds($criteria, $context);
         $ids = $result->getIds();
 
-        return !empty($ids) ? array_values($ids)[0] : null;
+        return $ids[0] ?? null;
     }
 
     /**
@@ -186,7 +203,7 @@ class CustomFieldsInstaller
         $result = $this->customFieldSetRelationRepository->search($criteria, $context);
 
         $existingRelations = [];
-        foreach ($result->getElements() as $relation) {
+        foreach ($result as $relation) {
             $customFieldSetId = $relation->get('customFieldSetId');
             if (in_array($customFieldSetId, $customFieldSetIds, true)) {
                 $existingRelations[$customFieldSetId] = $customFieldSetId;
@@ -198,16 +215,17 @@ class CustomFieldsInstaller
 
     private function removeLegacyCustomFields(Context $context): void
     {
-        foreach (self::LEGACY_CUSTOM_FIELD_NAMES as $fieldName) {
-            $legacyFieldId = $this->getCustomFieldId($context, $fieldName);
+        $criteria = new Criteria();
+        $criteria->addFilter(new EqualsAnyFilter('name', self::LEGACY_CUSTOM_FIELD_NAMES));
 
-            if ($legacyFieldId === null) {
-                continue;
-            }
-
-            $this->customFieldRepository->delete([
-                ['id' => $legacyFieldId],
-            ], $context);
+        $legacyIds = $this->customFieldRepository->searchIds($criteria, $context)->getIds();
+        if ($legacyIds === []) {
+            return;
         }
+
+        $this->customFieldRepository->delete(
+            array_map(static fn (string $id): array => ['id' => $id], $legacyIds),
+            $context
+        );
     }
 }
