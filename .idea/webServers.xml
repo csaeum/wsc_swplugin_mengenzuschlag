@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="a44a86ed-5788-4b62-ad64-5e02f55991a4" name="Lokal" url="http://localhost">
+        <fileTransfer mountedRoot="$PROJECT_DIR$/../../.." accessType="MOUNT" port="0" />
+      </webServer>
+    </option>
+  </component>
+</project>

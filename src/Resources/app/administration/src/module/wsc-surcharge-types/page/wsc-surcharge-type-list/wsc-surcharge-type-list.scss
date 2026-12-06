@@ -1,0 +1,12 @@
+.wsc-surcharge-type-list__name-note {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.wsc-surcharge-type-list__note,
+.wsc-surcharge-type-list__name-note-separator {
+    font-size: 12px;
+    color: #8ca0b3;
+}

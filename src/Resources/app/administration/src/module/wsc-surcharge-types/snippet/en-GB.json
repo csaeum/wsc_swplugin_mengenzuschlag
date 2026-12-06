@@ -1,0 +1,39 @@
+{
+    "wsc-surcharge-types": {
+        "title": "WSC Surcharge Types",
+        "list": {
+            "title": "Surcharge Types",
+            "buttonCreate": "Create new type",
+            "columnName": "Name",
+            "columnTagName": "Tag Name",
+            "columnEnabled": "Active",
+            "columnSmallQuantityAmount": "Small quantity price",
+            "columnLargeQuantityAmount": "Large quantity price",
+            "columnApplyOncePerCart": "Only once per cart",
+            "columnActions": "Actions",
+            "deleteConfirmMessage": "Do you really want to delete this surcharge type?",
+            "deleteSuccess": "Surcharge type has been deleted.",
+            "empty": "No surcharge types created yet."
+        },
+        "detail": {
+            "titleCreate": "Create new surcharge type",
+            "titleEdit": "Edit surcharge type",
+            "labelName": "Name (display name)",
+            "labelTagName": "Tag name (Shopware tag on product)",
+            "labelEnabled": "Active",
+            "labelApplyOncePerCart": "Only once per cart (small surcharge only, from small threshold)",
+            "labelSmallQuantityAmount": "Small quantity price (€)",
+            "labelLargeQuantityAmount": "Large quantity price (€)",
+            "labelTax": "Tax rate",
+            "labelTaxHelpText": "Select the tax rate that applies to this surcharge. Required field.",
+            "labelIcon": "Icon",
+            "labelIconHelpText": "Media library image shown in the cart, checkout and order overview instead of the placeholder image.",
+            "labelAdminNote": "Internal note (admin only)",
+            "labelCustomerDescription": "Customer description (shown in cart, language-specific)",
+            "buttonSave": "Save",
+            "buttonCancel": "Cancel",
+            "saveSuccess": "Surcharge type has been saved.",
+            "saveError": "Error saving surcharge type."
+        }
+    }
+}

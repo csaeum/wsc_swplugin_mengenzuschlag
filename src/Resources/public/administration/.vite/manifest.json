@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/w-s-c--s-w-plugin--mengen-zuschlag-C6s2LUV4.js",
+    "name": "w-s-c--s-w-plugin--mengen-zuschlag",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/w-s-c--s-w-plugin--mengen-zuschlag-DV9jnhNE.css"
+    ]
+  }
+}

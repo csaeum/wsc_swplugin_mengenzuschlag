@@ -1,0 +1,86 @@
+{% block wsc_surcharge_type_list %}
+<sw-page class="wsc-surcharge-type-list">
+
+    {% block wsc_surcharge_type_list_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>{{ $tc('wsc-surcharge-types.list.title') }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block wsc_surcharge_type_list_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button variant="primary" @click="onCreateNew">
+            {{ $tc('wsc-surcharge-types.list.buttonCreate') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block wsc_surcharge_type_list_content %}
+    <template #content>
+        <sw-data-grid
+            :dataSource="items"
+            :columns="columns"
+            :isLoading="isLoading"
+            :showSettings="false"
+            :showSelection="false"
+            identifier="wsc-surcharge-type-list">
+
+            <template #column-name="{ item }">
+                <div class="wsc-surcharge-type-list__name-note">
+                    <span class="wsc-surcharge-type-list__name">{{ item.name }}</span>
+                    <template v-if="item.adminNote">
+                        <span class="wsc-surcharge-type-list__name-note-separator">|</span>
+                        <span class="wsc-surcharge-type-list__note">{{ item.adminNote }}</span>
+                    </template>
+                </div>
+            </template>
+
+            <template #column-enabled="{ item }">
+                <mt-icon v-if="item.enabled" name="regular-checkmark-xs" size="16px" style="color: #37d046;" />
+                <mt-icon v-else name="regular-times-s" style="color: #de294c;" />
+            </template>
+
+            <template #column-smallQuantityAmount="{ item }">
+                {{ (item.smallQuantityAmount || 0).toFixed(2) }} €
+            </template>
+
+            <template #column-largeQuantityAmount="{ item }">
+                {{ (item.largeQuantityAmount || 0).toFixed(2) }} €
+            </template>
+
+            <template #column-applyOncePerCart="{ item }">
+                <mt-icon v-if="item.applyOncePerCart" name="regular-checkmark-xs" size="16px" style="color: #37d046;" />
+                <mt-icon v-else name="regular-times-s" style="color: #de294c;" />
+            </template>
+
+            <template #actions="{ item }">
+                <sw-context-menu-item @click="onEdit(item.id)">
+                    {{ $tc('global.default.edit') }}
+                </sw-context-menu-item>
+                <sw-context-menu-item variant="critical" @click="onDeleteConfirm(item.id)">
+                    {{ $tc('global.default.delete') }}
+                </sw-context-menu-item>
+            </template>
+
+            <template #empty-state>
+                <sw-empty-state :title="$tc('wsc-surcharge-types.list.empty')" />
+            </template>
+
+        </sw-data-grid>
+
+        <sw-modal
+            v-if="showDeleteModal"
+            :title="$tc('global.default.warning')"
+            @modal-close="onDeleteCancel">
+            <p>{{ $tc('wsc-surcharge-types.list.deleteConfirmMessage') }}</p>
+            <template #modal-footer>
+                <mt-button @click="onDeleteCancel">{{ $tc('global.default.cancel') }}</mt-button>
+                <mt-button variant="critical" @click="onDeleteConfirmed">{{ $tc('global.default.delete') }}</mt-button>
+            </template>
+        </sw-modal>
+
+    </template>
+    {% endblock %}
+
+</sw-page>
+{% endblock %}

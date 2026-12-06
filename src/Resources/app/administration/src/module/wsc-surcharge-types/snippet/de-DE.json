@@ -1,0 +1,39 @@
+{
+    "wsc-surcharge-types": {
+        "title": "WSC Zuschlagstypen",
+        "list": {
+            "title": "Zuschlagstypen",
+            "buttonCreate": "Neuen Typ anlegen",
+            "columnName": "Name",
+            "columnTagName": "Tag-Name",
+            "columnEnabled": "Aktiv",
+            "columnSmallQuantityAmount": "Kleine Menge Betrag",
+            "columnLargeQuantityAmount": "Große Menge Betrag",
+            "columnApplyOncePerCart": "Nur 1x pro Warenkorb",
+            "columnActions": "Aktionen",
+            "deleteConfirmMessage": "Soll dieser Zuschlagstyp wirklich gelöscht werden?",
+            "deleteSuccess": "Zuschlagstyp wurde gelöscht.",
+            "empty": "Noch keine Zuschlagstypen angelegt."
+        },
+        "detail": {
+            "titleCreate": "Neuen Zuschlagstyp anlegen",
+            "titleEdit": "Zuschlagstyp bearbeiten",
+            "labelName": "Name (Anzeigename)",
+            "labelTagName": "Tag-Name (Shopware-Tag am Produkt)",
+            "labelEnabled": "Aktiv",
+            "labelApplyOncePerCart": "Nur 1x pro Warenkorb (nur kleiner Zuschlag, ab kleinem Schwellwert)",
+            "labelSmallQuantityAmount": "Kleine Menge Betrag (€)",
+            "labelLargeQuantityAmount": "Große Menge Betrag (€)",
+            "labelTax": "Steuersatz",
+            "labelTaxHelpText": "Wähle den Steuersatz aus, der für diesen Zuschlag gelten soll. Pflichtfeld.",
+            "labelIcon": "Icon (Symbolbild)",
+            "labelIconHelpText": "Bild aus der Medienbibliothek, das im Warenkorb, im Checkout und in der Bestellübersicht anstelle des Platzhalter-Symbolbilds angezeigt wird.",
+            "labelAdminNote": "Interne Notiz (nur im Admin sichtbar)",
+            "labelCustomerDescription": "Kundenbeschreibung (wird im Warenkorb angezeigt, sprachabhängig)",
+            "buttonSave": "Speichern",
+            "buttonCancel": "Abbrechen",
+            "saveSuccess": "Zuschlagstyp wurde gespeichert.",
+            "saveError": "Fehler beim Speichern des Zuschlagstyps."
+        }
+    }
+}

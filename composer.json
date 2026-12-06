@@ -1,0 +1,49 @@
+{
+    "name": "wsc/wsc-swplugin-mengenzuschlag",
+    "description": "Automatic surcharge calculation for Shopware 6 based on product quantity and tags",
+    "type": "shopware-platform-plugin",
+    "version": "1.9.0",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Christian Säum",
+            "email": "Christian.Saeum@Web-SEO-Consulting.eu"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "WSC\\WSC_SWPlugin_MengenZuschlag\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WSC\\WSC_SWPlugin_MengenZuschlag\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "description": {
+            "de-DE": "Automatische Zuschlagsberechnung basierend auf Produktmengen und Tags",
+            "en-GB": "Automatic surcharge calculation based on product quantities and tags",
+            "fr-FR": "Calcul automatique de suppléments basé sur les quantités de produits et les tags"
+        },
+        "label": {
+            "de-DE": "WSC | Mengen Zuschlag",
+            "en-GB": "WSC | Quantity Surcharge",
+            "fr-FR": "WSC | Supplément de Quantité"
+        },
+        "shopware-plugin-class": "WSC\\WSC_SWPlugin_MengenZuschlag\\WSC_SWPlugin_MengenZuschlag",
+        "supportLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu/support",
+            "en-GB": "https://www.Web-SEO-Consulting.eu/support",
+            "fr-FR": "https://www.Web-SEO-Consulting.eu/support"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu",
+            "en-GB": "https://www.Web-SEO-Consulting.eu",
+            "fr-FR": "https://www.Web-SEO-Consulting.eu"
+        }
+    },
+    "require": {
+        "shopware/core": "~6.6.0|~6.7.0"
+    }
+}

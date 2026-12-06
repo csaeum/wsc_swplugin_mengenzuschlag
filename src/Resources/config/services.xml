@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+
+        <!-- Surcharge Type Entity Definition -->
+        <service id="WSC\WSC_SWPlugin_MengenZuschlag\Core\Content\SurchargeType\SurchargeTypeDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_surcharge_type"/>
+        </service>
+
+        <!-- Surcharge Type Translation Definition -->
+        <service id="WSC\WSC_SWPlugin_MengenZuschlag\Core\Content\SurchargeType\SurchargeTypeTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="wsc_surcharge_type_translation"/>
+        </service>
+
+        <!-- Custom Fields Installer -->
+        <service id="WSC\WSC_SWPlugin_MengenZuschlag\Service\CustomFieldsInstaller">
+            <argument type="service" id="custom_field_set.repository"/>
+            <argument type="service" id="custom_field_set_relation.repository"/>
+            <argument type="service" id="custom_field.repository"/>
+        </service>
+
+        <!-- Surcharge Service -->
+        <service id="WSC\WSC_SWPlugin_MengenZuschlag\Service\SurchargeService">
+            <argument type="service" id="wsc_surcharge_type.repository"/>
+            <argument type="service" id="product.repository"/>
+        </service>
+
+        <!-- Surcharge Line Item Factory -->
+        <service id="WSC\WSC_SWPlugin_MengenZuschlag\Core\Checkout\Cart\SurchargeLineItemFactory">
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
+        </service>
+
+        <!-- Surcharge Cart Processor -->
+        <service id="WSC\WSC_SWPlugin_MengenZuschlag\Core\Checkout\Cart\SurchargeCartProcessor">
+            <argument type="service" id="WSC\WSC_SWPlugin_MengenZuschlag\Service\SurchargeService"/>
+            <argument type="service" id="WSC\WSC_SWPlugin_MengenZuschlag\Core\Checkout\Cart\SurchargeLineItemFactory"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="shopware.cart.processor" priority="4500"/>
+            <tag name="shopware.cart.collector" priority="4500"/>
+        </service>
+
+    </services>
+</container>

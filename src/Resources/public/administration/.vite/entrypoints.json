@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/wsc_swplugin_mengenzuschlag/administration/",
+  "entryPoints": {
+    "w-s-c--s-w-plugin--mengen-zuschlag": {
+      "css": [
+        "/bundles/wsc_swplugin_mengenzuschlag/administration/assets/w-s-c--s-w-plugin--mengen-zuschlag-DV9jnhNE.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/wsc_swplugin_mengenzuschlag/administration/assets/w-s-c--s-w-plugin--mengen-zuschlag-C6s2LUV4.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

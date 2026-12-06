@@ -1,0 +1,39 @@
+{
+    "wsc-surcharge-types": {
+        "title": "Types de supplement WSC",
+        "list": {
+            "title": "Types de supplement",
+            "buttonCreate": "Creer un nouveau type",
+            "columnName": "Nom",
+            "columnTagName": "Nom du tag",
+            "columnEnabled": "Actif",
+            "columnSmallQuantityAmount": "Prix petite quantite",
+            "columnLargeQuantityAmount": "Prix grande quantite",
+            "columnApplyOncePerCart": "Une seule fois par panier",
+            "columnActions": "Actions",
+            "deleteConfirmMessage": "Voulez-vous vraiment supprimer ce type de supplement ?",
+            "deleteSuccess": "Le type de supplement a ete supprime.",
+            "empty": "Aucun type de supplement n'a encore ete cree."
+        },
+        "detail": {
+            "titleCreate": "Creer un nouveau type de supplement",
+            "titleEdit": "Modifier le type de supplement",
+            "labelName": "Nom (nom d'affichage)",
+            "labelTagName": "Nom du tag (tag Shopware sur le produit)",
+            "labelEnabled": "Actif",
+            "labelApplyOncePerCart": "Une seule fois par panier (petit supplement uniquement, a partir du seuil de petite quantite)",
+            "labelSmallQuantityAmount": "Prix petite quantite (€)",
+            "labelLargeQuantityAmount": "Prix grande quantite (€)",
+            "labelTax": "Taux de TVA",
+            "labelTaxHelpText": "Selectionnez le taux de TVA applicable a ce supplement. Champ obligatoire.",
+            "labelIcon": "Icone",
+            "labelIconHelpText": "Image de la mediatheque affichee dans le panier, le checkout et l'apercu de la commande a la place de l'image de remplacement.",
+            "labelAdminNote": "Note interne (visible uniquement dans l'admin)",
+            "labelCustomerDescription": "Description client (affichee dans le panier, specifique a la langue)",
+            "buttonSave": "Enregistrer",
+            "buttonCancel": "Annuler",
+            "saveSuccess": "Le type de supplement a ete enregistre.",
+            "saveError": "Erreur lors de l'enregistrement du type de supplement."
+        }
+    }
+}

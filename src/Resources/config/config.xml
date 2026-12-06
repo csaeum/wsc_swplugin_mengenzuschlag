@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>WSC Mengen Zuschlag</title>
+        <title lang="de-DE">WSC Mengen Zuschlag</title>
+
+        <input-field type="bool">
+            <name>debugMode</name>
+            <label>Debug mode</label>
+            <label lang="de-DE">Debug-Modus</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Enables detailed logging in the system log for every surcharge calculation. Disable in production. — Zuschlagstypen verwalten: Einstellungen → Erweiterungen → WSC Zuschlagstypen</helpText>
+            <helpText lang="de-DE">Aktiviert detailliertes Logging im System-Log für jede Zuschlagsberechnung. Im Live-Betrieb deaktivieren. — Zuschlagstypen verwalten: Einstellungen → Erweiterungen → WSC Zuschlagstypen</helpText>
+        </input-field>
+    </card>
+
+</config>

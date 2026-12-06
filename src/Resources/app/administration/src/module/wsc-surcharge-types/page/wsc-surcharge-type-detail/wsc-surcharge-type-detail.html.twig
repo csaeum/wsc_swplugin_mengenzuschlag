@@ -1,0 +1,114 @@
+{% block wsc_surcharge_type_detail %}
+<sw-page class="wsc-surcharge-type-detail">
+
+    {% block wsc_surcharge_type_detail_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>{{ pageTitle }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block wsc_surcharge_type_detail_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <sw-language-switch
+            :disabled="isCreateMode"
+            @change-language="onChangeLanguage" />
+
+        <mt-button @click="onCancel" :disabled="isSaving">
+            {{ $tc('wsc-surcharge-types.detail.buttonCancel') }}
+        </mt-button>
+        <mt-button variant="primary" @click="onSave" :is-loading="isSaving">
+            {{ $tc('wsc-surcharge-types.detail.buttonSave') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block wsc_surcharge_type_detail_content %}
+    <template #content>
+        <sw-card-view v-if="item">
+
+            <mt-card :title="$tc('wsc-surcharge-types.detail.titleEdit')" :is-loading="isLoading">
+
+                <mt-text-field
+                    v-model="item.name"
+                    :label="$tc('wsc-surcharge-types.detail.labelName')"
+                    required />
+
+                <mt-text-field
+                    v-model="item.tagName"
+                    :label="$tc('wsc-surcharge-types.detail.labelTagName')"
+                    required />
+
+                <mt-switch
+                    v-model="item.enabled"
+                    :label="$tc('wsc-surcharge-types.detail.labelEnabled')" />
+
+                <mt-switch
+                    v-model="item.applyOncePerCart"
+                    :label="$tc('wsc-surcharge-types.detail.labelApplyOncePerCart')" />
+
+                <mt-number-field
+                    v-model="item.smallQuantityAmount"
+                    :label="$tc('wsc-surcharge-types.detail.labelSmallQuantityAmount')"
+                    number-type="float"
+                    :min="0"
+                    :step="0.01" />
+
+                <mt-number-field
+                    v-model="item.largeQuantityAmount"
+                    :label="$tc('wsc-surcharge-types.detail.labelLargeQuantityAmount')"
+                    number-type="float"
+                    :min="0"
+                    :step="0.01" />
+
+                <sw-entity-single-select
+                    v-model:value="item.taxId"
+                    entity="tax"
+                    :label="$tc('wsc-surcharge-types.detail.labelTax')"
+                    :help-text="$tc('wsc-surcharge-types.detail.labelTaxHelpText')"
+                    required />
+
+                <sw-upload-listener
+                    :upload-tag="mediaUploadTag"
+                    auto-upload
+                    @media-upload-finish="setMediaItem" />
+
+                <sw-media-upload-v2
+                    :source="item.iconMediaId"
+                    :allow-multi-select="false"
+                    variant="regular"
+                    :upload-tag="mediaUploadTag"
+                    :label="$tc('wsc-surcharge-types.detail.labelIcon')"
+                    :help-text="$tc('wsc-surcharge-types.detail.labelIconHelpText')"
+                    @media-drop="onDropMedia"
+                    @media-upload-sidebar-open="showMediaModal = true"
+                    @media-upload-remove-image="onUnlinkIcon" />
+
+                <sw-media-modal-v2
+                    v-if="showMediaModal"
+                    :allow-multi-select="false"
+                    entity-context="wsc_surcharge_type"
+                    @modal-close="showMediaModal = false"
+                    @media-modal-selection-change="onMediaSelectionChange" />
+
+            </mt-card>
+
+            <mt-card :title="$tc('wsc-surcharge-types.title')" :is-loading="isLoading">
+
+                <mt-textarea
+                    v-model="item.adminNote"
+                    :label="$tc('wsc-surcharge-types.detail.labelAdminNote')"
+                    :rows="3" />
+
+                <mt-textarea
+                    v-model="item.customerDescription"
+                    :label="$tc('wsc-surcharge-types.detail.labelCustomerDescription')"
+                    :rows="3" />
+
+            </mt-card>
+
+        </sw-card-view>
+    </template>
+    {% endblock %}
+
+</sw-page>
+{% endblock %}
