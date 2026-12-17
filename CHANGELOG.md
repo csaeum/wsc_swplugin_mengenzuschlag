@@ -7,6 +7,14 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12
+
+### Changed
+
+- Der Ordner im Release-ZIP ist kleingeschrieben, passend zu vorhandenen Installationen.
+
+## [2026.12.1] - 2026-12
+
 ### Changed
 
 - Versionierung und Tags: ab dem nächsten Release gilt Tag = Version (`v2026-12-1` = `2026.12.1`).
