@@ -5,6 +5,13 @@ Alle nennenswerten Änderungen an diesem Projekt werden in dieser Datei dokument
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/),
 und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2026.12.3] - 2026-12
+
+### Fixed
+
+- Die Paketprüfung meldete gelegentlich fälschlich fehlende Dateien.
+- Der Ordner im Release-ZIP heißt wie das Repository.
+
 ## [Unreleased]
 
 ## [2026.12.2] - 2026-12
