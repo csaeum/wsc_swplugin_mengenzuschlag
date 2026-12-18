@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Checks a built plugin ZIP against the Shopware Store packaging rules.
 #   check-package.sh <zip> <root-dir> <expected-version>
-# <root-dir> is the folder inside the ZIP: the technical plugin name in lower case
-# (e.g. wsc_swplugin_example), because existing installations use that folder.
+# <root-dir> is the folder inside the ZIP: the repository name (e.g. wsc_swplugin_example),
+# because existing installations use that folder.
+# The checks use here-strings instead of "printf | grep -q": grep -q exits at the first match,
+# printf then gets SIGPIPE and pipefail reports a false failure.
 # Fails when the ZIP contains anything outside the allow-list, a development file from the
 # Shopware list of unauthorized files, or when composer.json does not match the release tag.
 set -euo pipefail
@@ -36,7 +38,7 @@ fi
 
 # 4. Required files
 for REQUIRED in composer.json LICENSE README.md; do
-  printf '%s\n' "${REL}" | grep -qE "^${REQUIRED}(\.md|\.txt)?$" || { echo "Missing in package: ${REQUIRED}"; exit 1; }
+  grep -qE "^${REQUIRED}(\.md|\.txt)?$" <<< "${REL}" || { echo "Missing in package: ${REQUIRED}"; exit 1; }
 done
 
 # 5. composer.json: version = release tag, plugin class resolves to a file in the package
@@ -49,22 +51,21 @@ if (($c["type"] ?? "") !== "shopware-platform-plugin") { $fail("composer.json: t
 if (($c["version"] ?? "") !== $argv[3]) { $fail("composer.json version " . ($c["version"] ?? "(none)") . " does not match the release " . $argv[3]); }
 $class = $c["extra"]["shopware-plugin-class"] ?? "";
 if ($class === "") { $fail("composer.json: extra.shopware-plugin-class missing"); }
-$short = substr($class, (int) strrpos($class, "\\") + 1);
-if (strtolower($short) !== $argv[2]) { $fail("ZIP root folder " . $argv[2] . " is not the lower-case plugin class " . strtolower($short)); }
+if (preg_match("/^wsc_sw(plugin|theme)_[a-z0-9]+$/", $argv[2]) !== 1) { $fail("ZIP root folder " . $argv[2] . " is not a repository name like wsc_swplugin_example"); }
 $ns = array_key_first($c["autoload"]["psr-4"] ?? []);
 $dir = $c["autoload"]["psr-4"][$ns] ?? "";
 $rel = rtrim($dir, "/") . "/" . str_replace("\\", "/", substr($class, strlen((string) $ns))) . ".php";
 echo $rel . "\n";
 ' "${TMP}" "${ROOT}" "${EXPECTED_VERSION}" > "${TMP}/class-file"
 CLASS_FILE="$(cat "${TMP}/class-file")"
-printf '%s\n' "${REL}" | grep -qx "${CLASS_FILE}" || { echo "Plugin class file ${CLASS_FILE} is missing in the package"; exit 1; }
+grep -qx "${CLASS_FILE}" <<< "${REL}" || { echo "Plugin class file ${CLASS_FILE} is missing in the package"; exit 1; }
 rm -rf "${TMP}"
 
 # 6. Compiled JavaScript needs readable sources next to it. Only the Shopware build output counts
 # as compiled (administration bundle, storefront dist). Hand-written scripts directly in
 # src/Resources/public/ are their own source.
-if printf '%s\n' "${REL}" | grep -qE '^src/Resources/(public/administration/|app/storefront/dist/).*\.js$' \
-  && ! printf '%s\n' "${REL}" | grep -qE '^src/Resources/app/(administration|storefront)/src/.*\.(js|ts)$'; then
+if grep -qE '^src/Resources/(public/administration/|app/storefront/dist/).*\.js$' <<< "${REL}" \
+  && ! grep -qE '^src/Resources/app/(administration|storefront)/src/.*\.(js|ts)$' <<< "${REL}"; then
   echo "Compiled JavaScript without readable sources (src/Resources/app/administration/src or app/storefront/src)"; exit 1
 fi
 
